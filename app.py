@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request
 
 app = Flask(__name__) # Name des Packages
 
@@ -6,9 +6,14 @@ app = Flask(__name__) # Name des Packages
 # def hello():
 #     return "Hello World"
 
-@app.route("/")
-def hello():
+@app.route("/hello",methods=["GET"])
+def abc():
     return "Startseite"
+
+@app.route("/tweet",methods=["POST"])
+def tweet():
+    data = request.get_json()
+    return data
 
 if __name__ == "__main__":
     app.run()
